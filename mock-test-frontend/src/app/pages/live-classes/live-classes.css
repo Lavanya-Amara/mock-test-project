@@ -1,0 +1,49 @@
+body{
+  margin:0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:#f4f6f9;
+}
+
+h2{
+  text-align:center;
+  margin-top:30px;
+}
+
+/* Table styling */
+
+table{
+  width:70%;
+  margin:30px auto;
+  border-collapse:collapse;
+  background:white;
+  box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+th{
+  background:#4facfe;
+  color:white;
+  padding:12px;
+  font-size:16px;
+}
+
+td{
+  padding:12px;
+  text-align:center;
+  border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+  background:#f1f7ff;
+}
+
+/* Join link */
+
+td a{
+  text-decoration:none;
+  color:#4facfe;
+  font-weight:bold;
+}
+
+td a:hover{
+  text-decoration:underline;
+}

@@ -1,0 +1,46 @@
+<div class="login-container" >
+
+<div class="login-card">
+
+<h2>Questions</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>Type</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr *ngFor="let q of questions">
+
+<td>{{q.id}}</td>
+<td>{{q.question}}</td>
+<td>{{q.type}}</td>
+
+<td>
+
+<button [routerLink]="['/edit-question',q.id]">
+Edit
+</button>
+
+<button (click)="deleteQuestion(q.id)">
+Delete
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>

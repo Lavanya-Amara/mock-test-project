@@ -1,0 +1,121 @@
+<div class="login-container">
+<div class="login-card">
+
+<h2>Edit Question</h2>
+
+<!-- QUESTION -->
+
+<label>Question</label>
+
+<textarea
+[(ngModel)]="question.question"
+placeholder="Enter question">
+</textarea>
+
+
+<!-- QUESTION TYPE -->
+
+<label>Question Type</label>
+
+<select [(ngModel)]="question.type">
+
+<option value="mcq">MCQ</option>
+<option value="msq">MSQ</option>
+<option value="truefalse">True / False</option>
+<option value="numerical">Numerical</option>
+
+</select>
+
+
+<!-- OPTIONS -->
+
+<div *ngIf="question.type=='mcq' || question.type=='msq'">
+
+<label>Option 1</label>
+<input [(ngModel)]="question.option1" placeholder="Option 1">
+
+<label>Option 2</label>
+<input [(ngModel)]="question.option2" placeholder="Option 2">
+
+<label>Option 3</label>
+<input [(ngModel)]="question.option3" placeholder="Option 3">
+
+<label>Option 4</label>
+<input [(ngModel)]="question.option4" placeholder="Option 4">
+
+</div>
+
+
+<!-- CORRECT ANSWER FOR MCQ -->
+
+<div *ngIf="question.type=='mcq'">
+
+<label>Correct Answer</label>
+
+<select [(ngModel)]="question.correct_answer">
+
+<option value="option1">Option 1</option>
+<option value="option2">Option 2</option>
+<option value="option3">Option 3</option>
+<option value="option4">Option 4</option>
+
+</select>
+
+</div>
+
+
+<!-- CORRECT ANSWER FOR MSQ -->
+
+<div *ngIf="question.type=='msq'">
+
+<label>Correct Answer (Multiple)</label>
+
+<select multiple [(ngModel)]="question.correct_answer">
+
+<option value="option1">Option 1</option>
+<option value="option2">Option 2</option>
+<option value="option3">Option 3</option>
+<option value="option4">Option 4</option>
+
+</select>
+
+</div>
+
+
+<!-- TRUE FALSE -->
+
+<div *ngIf="question.type=='truefalse'">
+
+<label>Correct Answer</label>
+
+<select [(ngModel)]="question.correct_answer">
+
+<option value="true">True</option>
+<option value="false">False</option>
+
+</select>
+
+</div>
+
+
+<!-- NUMERICAL -->
+
+<div *ngIf="question.type=='numerical'">
+
+<label>Correct Answer</label>
+
+<input
+[(ngModel)]="question.correct_answer"
+placeholder="Enter numerical answer">
+
+</div>
+
+
+<br>
+
+<button (click)="updateQuestion()">
+Update Question
+</button>
+
+</div>
+</div>

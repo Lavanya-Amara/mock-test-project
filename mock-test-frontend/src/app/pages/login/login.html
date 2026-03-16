@@ -1,0 +1,32 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+    <h2>Mock Test Portal</h2>
+    <p class="subtitle">Login to continue</p>
+
+    <input
+      type="email"
+      placeholder="Enter Email"
+      [(ngModel)]="email"
+    />
+
+    <input
+      type="password"
+      placeholder="Enter Password"
+      [(ngModel)]="password"
+    />
+
+    <button type="button" (click)="login()">Login</button>
+
+    <div class="links">
+
+      <a routerLink="/register">New User? Register</a>
+
+      <a routerLink="/forgot-password">Forgot Password?</a>
+
+    </div>
+
+  </div>
+
+</div>

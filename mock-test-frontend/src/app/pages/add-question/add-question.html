@@ -1,0 +1,142 @@
+<!-- QUESTION COUNTER -->
+
+
+<div class="page-container">
+
+<div class="card">
+
+<h3>Subject: {{subject}}</h3>
+<div class="question-status">
+
+<p>Total: {{counts.total}} / 25</p>
+<p>Objective: {{counts.objective}} / 20</p>
+<p>Numerical: {{counts.numerical}} / 5</p>
+
+</div>
+<h2>Add Question</h2>
+
+<form (ngSubmit)="addQuestion()">
+
+<textarea
+placeholder="Enter Question"
+[(ngModel)]="question"
+name="question">
+</textarea>
+
+<select [(ngModel)]="type" name="type">
+
+<option value="mcq">MCQ</option>
+<option value="msq">MSQ</option>
+<option value="truefalse">True/False</option>
+<option value="numerical">Numerical</option>
+
+</select>
+
+<!-- OPTIONS -->
+
+<div *ngIf="type=='mcq' || type=='msq'" class="options">
+
+<input placeholder="Option 1"
+[(ngModel)]="option1"
+name="option1">
+
+<input placeholder="Option 2"
+[(ngModel)]="option2"
+name="option2">
+
+<input placeholder="Option 3"
+[(ngModel)]="option3"
+name="option3">
+
+<input placeholder="Option 4"
+[(ngModel)]="option4"
+name="option4">
+
+</div>
+
+<!-- MCQ -->
+
+<div *ngIf="type=='mcq'">
+
+<select 
+[(ngModel)]="correct_answer"
+name="correct">
+
+<option value="" disabled selected>
+Choose Correct Answer
+</option>
+
+<option value="option1">Option 1</option>
+<option value="option2">Option 2</option>
+<option value="option3">Option 3</option>
+<option value="option4">Option 4</option>
+
+</select>
+
+</div>
+
+<!-- MSQ -->
+
+<div *ngIf="type=='msq'" class="checkbox-group">
+<p> Choose all the correct answers:</p>
+<label><input type="checkbox" (change)="toggleAnswer('option1')"> Option1</label>
+
+<label><input type="checkbox" (change)="toggleAnswer('option2')"> Option2</label>
+
+<label><input type="checkbox" (change)="toggleAnswer('option3')"> Option3</label>
+
+<label><input type="checkbox" (change)="toggleAnswer('option4')"> Option4</label>
+
+</div>
+
+<!-- TRUE FALSE -->
+
+<div *ngIf="type=='truefalse'">
+
+<select [(ngModel)]="correct_answer" name="tf">
+
+<option value="" disabled selected>
+Choose Correct Answer
+</option>
+<option value="true">True</option>
+<option value="false">False</option>
+
+</select>
+
+</div>
+
+<!-- NUMERICAL -->
+
+<div *ngIf="type=='numerical'">
+
+<input
+placeholder="Numerical Correct Answer"
+[(ngModel)]="numerical_answer"
+name="num">
+
+</div>
+
+<label>Difficulty</label>
+<select [(ngModel)]="difficulty" name="difficulty">
+<option value="easy">Easy</option>
+<option value="medium">Medium</option>
+<option value="hard">Hard</option>
+</select>
+
+<label>Topic</label>
+<input
+placeholder="Topic (Ex: Calculus)"
+[(ngModel)]="topic"
+name="topic">
+
+<button type="submit">
+
+Add Question
+
+</button>
+
+</form>
+
+</div>
+
+</div>

@@ -1,0 +1,22 @@
+<h2>Live Classes</h2>
+
+<table>
+
+<tr>
+<th>Title</th>
+<th>Subject</th>
+<th>Join</th>
+</tr>
+
+<tr *ngFor="let c of classes">
+
+<td>{{c.title}}</td>
+<td>{{c.subject}}</td>
+
+<td>
+<a [href]="c.class_link" target="_blank">Join Class</a>
+</td>
+
+</tr>
+
+</table>

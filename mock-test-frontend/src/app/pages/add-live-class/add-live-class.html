@@ -1,0 +1,33 @@
+<div class="live-class-container">
+<h2>Add Live Class</h2>
+
+<form (ngSubmit)="addClass()">
+
+<label>Title</label>
+<input type="text" [(ngModel)]="title" name="title" required>
+
+<br><br>
+
+<label>Subject</label>
+<input type="text" [(ngModel)]="subject" name="subject" required>
+
+<br><br>
+
+<label>Class Link</label>
+<input type="text" [(ngModel)]="class_link" name="class_link" required>
+
+<br><br>
+
+<label>Student Type</label>
+
+<select [(ngModel)]="student_type" name="student_type">
+<option value="ug">UG</option>
+<option value="pg">PG</option>
+</select>
+
+<br><br>
+
+<button type="submit">Add Class</button>
+
+</form>
+</div>

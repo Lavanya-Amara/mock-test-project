@@ -1,0 +1,39 @@
+<h2>Assigned Question Papers</h2>
+
+<p *ngIf="loading">Loading papers...</p>
+
+<table *ngIf="!loading && papers.length > 0">
+
+<tr>
+<th>Paper Title</th>
+<th>Exam Type</th>
+<th> Subject</th>
+<th>Add Questions</th>
+<th>View Questions</th>
+</tr>
+
+<tr *ngFor="let p of papers">
+
+<td>{{p.title}}</td>
+<td>{{p.exam_type}}</td>
+<td> {{p.subject}}</td>
+
+<td>
+<a [routerLink]="['/add-question',p.id,p.subject]">
+Add Questions
+</a>
+</td>
+
+<td>
+<a [routerLink]="['/view-questions',p.id,p.subject]">
+View Questions
+</a>
+</td>
+
+</tr>
+
+</table>
+
+<p *ngIf="!loading && papers.length === 0">
+No papers assigned yet.
+</p>

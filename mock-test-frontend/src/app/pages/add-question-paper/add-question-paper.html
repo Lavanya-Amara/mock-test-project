@@ -1,0 +1,51 @@
+<div class="container">
+
+<div class="card">
+
+<h2>Create Question Paper</h2>
+
+<select [(ngModel)]="student_type">
+<option value="">Student Type</option>
+<option value="ug">UG</option>
+<option value="pg">PG</option>
+</select>
+
+<select [(ngModel)]="exam_type">
+<option value="">Exam Type</option>
+<option value="mains">Mains</option>
+<option value="advanced">Advanced</option>
+</select>
+
+<input
+type="text"
+placeholder="Paper Title (Mock Test 1)"
+[(ngModel)]="title">
+
+<select [(ngModel)]="teacher_math">
+<option value="">Math Teacher</option>
+<option *ngFor="let t of teachers" [value]="t.id">
+{{t.name}}
+</option>
+</select>
+
+<select [(ngModel)]="teacher_physics">
+<option value="">Physics Teacher</option>
+<option *ngFor="let t of teachers" [value]="t.id">
+{{t.name}}
+</option>
+</select>
+
+<select [(ngModel)]="teacher_chemistry">
+<option value="">Chemistry Teacher</option>
+<option *ngFor="let t of teachers" [value]="t.id">
+{{t.name}}
+</option>
+</select>
+
+<button (click)="createPaper()">
+Create Paper
+</button>
+
+</div>
+
+</div>

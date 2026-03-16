@@ -1,0 +1,19 @@
+<h2>Registered Students</h2>
+
+<table border="1" *ngIf="students.length > 0">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Type</th>
+</tr>
+
+<tr *ngFor="let s of students">
+<td>{{s.id}}</td>
+<td>{{s.name}}</td>
+<td>{{s.email}}</td>
+<td>{{s.student_type}}</td>
+</tr>
+
+</table>

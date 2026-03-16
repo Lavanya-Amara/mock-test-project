@@ -1,0 +1,28 @@
+<div class="login-container">
+
+  <div class="login-card">
+
+    <h2>Register</h2>
+
+    <input type="text" placeholder="Enter Name" [(ngModel)]="name">
+
+    <input type="email" placeholder="Enter Email" [(ngModel)]="email">
+
+    <input type="password" placeholder="Enter Password" [(ngModel)]="password">
+
+   <select [(ngModel)]="student_type">
+  <option value="">Select Student Type</option>
+  <option value="ug">UG Student</option>
+  <option value="pg">PG Student</option>
+</select>
+
+    <button (click)="register()">Register</button>
+
+    <br><br>
+
+    <a routerLink="/login">Already have account? Login</a>
+
+
+  </div>
+
+</div>

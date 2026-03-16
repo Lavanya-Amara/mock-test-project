@@ -1,0 +1,42 @@
+<div class="login-container">
+
+<div class="login-card">
+
+<h2>Add Teacher</h2>
+
+<p class="subtitle">Create teacher account</p>
+
+<input
+type="text"
+placeholder="Teacher Name"
+[(ngModel)]="name"
+/>
+
+<input
+type="email"
+placeholder="Teacher Email"
+[(ngModel)]="email"
+/>
+
+<input
+type="password"
+placeholder="Password"
+[(ngModel)]="password"
+/>
+
+<select [(ngModel)]="subject">
+
+<option value="">Select Subject</option>
+<option value="Maths">Maths</option>
+<option value="Physics">Physics</option>
+<option value="Chemistry">Chemistry</option>
+
+</select>
+
+<button (click)="addTeacher()">
+Add Teacher
+</button>
+
+</div>
+
+</div>
